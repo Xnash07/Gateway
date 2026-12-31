@@ -1,0 +1,7 @@
+{
+  "name": "colombus-autopay",
+  "private": true,
+  "version": "2.1.0",
+  "engines": { "node": "24.x" },
+  "scripts": { "test": "node test/test.js" }
+}

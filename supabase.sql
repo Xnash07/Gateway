@@ -1,0 +1,26 @@
+-- Run once in Supabase: SQL Editor > New query > Run
+create table if not exists public.clb_merchants (id text primary key, data jsonb not null, seq bigint generated always as identity);
+alter table public.clb_merchants enable row level security;
+revoke all on public.clb_merchants from anon, authenticated;
+grant select, insert, update, delete on public.clb_merchants to service_role;
+create table if not exists public.clb_sessions (id text primary key, data jsonb not null, seq bigint generated always as identity);
+alter table public.clb_sessions enable row level security;
+revoke all on public.clb_sessions from anon, authenticated;
+grant select, insert, update, delete on public.clb_sessions to service_role;
+create table if not exists public.clb_orders (id text primary key, data jsonb not null, seq bigint generated always as identity);
+alter table public.clb_orders enable row level security;
+revoke all on public.clb_orders from anon, authenticated;
+grant select, insert, update, delete on public.clb_orders to service_role;
+create table if not exists public.clb_links (id text primary key, data jsonb not null, seq bigint generated always as identity);
+alter table public.clb_links enable row level security;
+revoke all on public.clb_links from anon, authenticated;
+grant select, insert, update, delete on public.clb_links to service_role;
+create table if not exists public.clb_used (id text primary key, data jsonb not null, seq bigint generated always as identity);
+alter table public.clb_used enable row level security;
+revoke all on public.clb_used from anon, authenticated;
+grant select, insert, update, delete on public.clb_used to service_role;
+create table if not exists public.clb_lock (id int primary key, owner text, until timestamptz not null default 'epoch');
+insert into public.clb_lock (id) values (1) on conflict do nothing;
+alter table public.clb_lock enable row level security;
+revoke all on public.clb_lock from anon, authenticated;
+grant select, update on public.clb_lock to service_role;
