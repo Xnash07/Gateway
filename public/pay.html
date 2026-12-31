@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure checkout · Colombus</title><link rel="icon" href="/mark.png"><link rel="stylesheet" href="/style.css"></head><body>
+<main class="pay">
+<div style="display:flex;justify-content:center;margin-bottom:20px"><a class="brand" href="/"><img class="m" src="/mark.png" alt=""><img class="w" src="/wordmark.png" alt="Colombus Autopay Gateway"></a></div>
+<div class="card" id="boot"><span class="ring"></span> Loading…</div>
+<form class="card" id="linkCard" hidden><p class="muted" id="lBiz"></p><h2 id="lTitle" style="margin:6px 0 10px"></h2>
+<div id="lFixed" class="amount"></div><div id="lOpen" style="text-align:left"><label for="lAmt">Amount (₹)</label><input id="lAmt" type="number" step="1" inputmode="numeric"></div>
+<div class="row"><button class="primary" style="width:100%">Continue to pay</button></div></form>
+<div class="card" id="payCard" hidden><div class="merchant"><div><span class="muted" style="font-size:.75rem">Paying to</span><h3 id="biz" style="margin:0"></h3></div><div style="text-align:right"><span class="muted" style="font-size:.75rem">Order</span><div><code id="code"></code></div></div></div>
+<div class="amount" id="amt"></div><p class="muted" style="font-size:.84rem">Send this <b>exact</b> amount, including paise</p>
+<div class="qr"><img id="qr" alt="UPI QR code"></div>
+<p class="muted" style="font-size:.84rem">Scan with any UPI app · <code id="vpa"></code></p>
+<div class="row" style="justify-content:center"><a class="btn primary" id="appBtn" style="flex:1">Open UPI app</a><button type="button" id="copyAmt">Copy amount</button></div>
+<div class="status"><span><span class="ring"></span> <span id="state"></span></span><b id="timer">--:--</b></div>
+<form id="utrForm" style="text-align:left"><label for="utr">Already paid? Enter the UTR / reference number</label><div style="display:flex;gap:8px"><input id="utr" maxlength="32" placeholder="12-digit UTR"><button id="vBtn">Verify</button></div></form></div>
+<div class="card" id="endCard" hidden><div id="endIcon"></div><h2 id="endTitle"></h2><p class="muted" id="endText" style="margin-top:8px"></p><div class="row" style="justify-content:center"><a class="btn primary" id="back" hidden>Return to website</a></div></div>
+<p style="text-align:center;margin-top:16px;font-size:.85rem"><a id="help" target="_blank" rel="noopener" hidden>Need help? Contact the merchant</a></p>
+<p class="muted" style="text-align:center;font-size:.76rem;margin-top:14px">Your payment goes directly to the merchant's UPI account. Enter your UPI PIN only inside your UPI app.</p>
+<p class="copy">© <span class="year">2026</span> <a href="https://ishanz.netlify.app" target="_blank" rel="noopener">Colombus</a>. All rights reserved.</p></main><script src="/common.js"></script><script src="/pay.js"></script></body></html>
